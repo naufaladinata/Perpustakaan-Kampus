@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="id" data-bs-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Manajemen Koleksi - Perpustakaan Kampus</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="/assets/css/style.css" rel="stylesheet">
+</head>
+<body>
+  <div id="navbar"></div>
+  <main class="container-xxl py-4">
+    <div class="card card-pustaka mb-4">
+      <div class="card-header">Form Koleksi <span id="modeLabel" class="badge bg-secondary ms-2">Mode: Tambah</span></div>
+      <div class="card-body">
+        <form id="formKoleksi" novalidate>
+          <div class="row g-3">
+            <div class="col-md-3"><label class="form-label" for="kodeKoleksi">Kode Koleksi</label>
+              <input class="form-control" id="kodeKoleksi" maxlength="15" placeholder="BK-003"></div>
+            <div class="col-md-6"><label class="form-label" for="judul">Judul</label>
+              <input class="form-control" id="judul" maxlength="150"></div>
+            <div class="col-md-3"><label class="form-label" for="jenis">Jenis</label>
+              <select class="form-select" id="jenis"><option>Buku</option><option>Jurnal</option><option>Skripsi</option></select></div>
+            <div class="col-md-4"><label class="form-label" for="penulis">Penulis / Pengarang</label>
+              <input class="form-control" id="penulis" maxlength="100"></div>
+            <div class="col-md-2"><label class="form-label" for="tahunTerbit">Tahun Terbit</label>
+              <input type="number" class="form-control" id="tahunTerbit" min="1900" step="1"></div>
+            <div class="col-md-4"><label class="form-label" for="infoTambahan" id="lblInfo">ISBN</label>
+              <input class="form-control" id="infoTambahan" maxlength="100"></div>
+            <div class="col-md-2"><label class="form-label" for="stok">Stok (0-999)</label>
+              <input type="number" class="form-control" id="stok" min="0" max="999" step="1" value="1"></div>
+          </div>
+          <div class="small text-muted mt-3" id="infoAturan"></div>
+          <div class="d-flex flex-wrap gap-2 mt-3 btn-group-resp">
+            <button type="button" class="btn btn-gold" id="btnTambah">Tambah</button>
+            <button type="button" class="btn btn-navy" id="btnUbah" disabled>Ubah</button>
+            <button type="button" class="btn btn-outline-danger" id="btnHapus" disabled>Hapus</button>
+            <button type="button" class="btn btn-outline-light" id="btnBersih">Bersihkan Form</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div class="card card-pustaka">
+      <div class="card-header d-flex flex-wrap gap-2 justify-content-between align-items-center">
+        <span>Daftar Koleksi</span>
+        <div class="d-flex gap-2">
+          <select id="filterJenis" class="form-select form-select-sm" style="width:auto">
+            <option value="">Semua Jenis</option><option>Buku</option><option>Jurnal</option><option>Skripsi</option></select>
+          <input id="cari" class="form-control form-control-sm" placeholder="Cari kode / judul / penulis..." style="min-width:230px">
+        </div>
+      </div>
+      <div class="table-responsive table-wrap">
+        <table class="table table-pustaka table-sm align-middle mb-0">
+          <thead><tr><th>Kode</th><th>Judul</th><th>Penulis</th><th>Jenis</th><th>Tahun</th><th>Info Tambahan</th><th>Stok</th><th>Lama Pinjam</th></tr></thead>
+          <tbody id="tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="/assets/js/common.js"></script>
+  <script src="/assets/js/koleksi.js"></script>
+</body>
+</html>

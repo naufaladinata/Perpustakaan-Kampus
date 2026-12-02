@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="id" data-bs-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Login - Perpustakaan Kampus</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="/assets/css/style.css" rel="stylesheet">
+</head>
+<body>
+  <div class="login-wrap">
+    <div class="card card-pustaka login-card">
+      <div class="card-header text-center fs-5">📚 SISTEM PERPUSTAKAAN KAMPUS</div>
+      <div class="card-body p-4">
+        <form id="formLogin" novalidate>
+          <div class="mb-3"><label class="form-label" for="username">Username</label>
+            <input type="text" class="form-control" id="username" autocomplete="username" autofocus></div>
+          <div class="mb-2"><label class="form-label" for="password">Password</label>
+            <input type="password" class="form-control" id="password" autocomplete="current-password"></div>
+          <div class="form-check mb-3">
+            <input class="form-check-input" type="checkbox" id="tampilPassword">
+            <label class="form-check-label small" for="tampilPassword">Tampilkan Password</label>
+          </div>
+          <div id="pesanError" class="alert alert-danger py-2 d-none"></div>
+          <div class="d-flex gap-2 justify-content-center">
+            <button type="submit" class="btn btn-gold px-4" id="btnLogin">Masuk Sistem</button>
+            <button type="button" class="btn btn-outline-light" id="btnReset">Reset</button>
+          </div>
+        </form>
+        <hr class="my-3">
+        <div class="text-center small text-muted">Belum punya akun? <a href="/daftar" class="text-warning">Daftar sebagai peminjam</a></div>
+      </div>
+    </div>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="/assets/js/common.js"></script>
+  <script src="/assets/js/login.js"></script>
+</body>
+</html>
